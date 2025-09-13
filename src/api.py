@@ -1,6 +1,8 @@
-import requests
-from config import HH_API_URL, COMPANIES
 import time
+
+import requests
+
+from config import HH_API_URL
 
 
 class HHAPI:
@@ -13,14 +15,13 @@ class HHAPI:
         """Получение ID работодателя по названию"""
         try:
             response = requests.get(
-                f"{self.base_url}employers",
-                params={"text": company_name, "only_with_vacancies": True}
+                f"{self.base_url}employers", params={"text": company_name, "only_with_vacancies": True}
             )
             response.raise_for_status()
             data = response.json()
 
-            if data['items']:
-                return data['items'][0]['id']
+            if data["items"]:
+                return data["items"][0]["id"]
             return None
         except Exception as e:
             print(f"Ошибка получения ID для {company_name}: {e}")
@@ -40,8 +41,7 @@ class HHAPI:
         """Получение вакансий работодателя"""
         try:
             response = requests.get(
-                f"{self.base_url}vacancies",
-                params={"employer_id": employer_id, "page": page, "per_page": 100}
+                f"{self.base_url}vacancies", params={"employer_id": employer_id, "page": page, "per_page": 100}
             )
             response.raise_for_status()
             return response.json()
@@ -56,12 +56,12 @@ class HHAPI:
 
         while True:
             data = self.get_vacancies(employer_id, page)
-            if not data or 'items' not in data:
+            if not data or "items" not in data:
                 break
 
-            all_vacancies.extend(data['items'])
+            all_vacancies.extend(data["items"])
 
-            if page >= data['pages'] - 1:
+            if page >= data["pages"] - 1:
                 break
 
             page += 1

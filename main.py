@@ -1,6 +1,6 @@
+from api import HHAPI
 from config import COMPANIES
 from database import Database
-from api import HHAPI
 from db_manager import DBManager
 
 
@@ -35,9 +35,7 @@ def main():
 
             # Сохраняем компанию в БД
             company_id = db.insert_company(
-                employer_info['name'],
-                employer_info.get('description', ''),
-                employer_info.get('site_url', '')
+                employer_info["name"], employer_info.get("description", ""), employer_info.get("site_url", "")
             )
 
             if not company_id:
@@ -49,15 +47,15 @@ def main():
 
             # Сохраняем вакансии
             for vacancy in vacancies:
-                salary = vacancy.get('salary')
+                salary = vacancy.get("salary")
                 db.insert_vacancy(
                     company_id,
-                    vacancy['name'],
-                    salary['from'] if salary else None,
-                    salary['to'] if salary else None,
-                    salary['currency'] if salary else None,
-                    vacancy['alternate_url'],
-                    vacancy['published_at']
+                    vacancy["name"],
+                    salary["from"] if salary else None,
+                    salary["to"] if salary else None,
+                    salary["currency"] if salary else None,
+                    vacancy["alternate_url"],
+                    vacancy["published_at"],
                 )
 
         # Работа с менеджером БД

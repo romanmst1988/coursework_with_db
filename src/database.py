@@ -1,4 +1,5 @@
 import psycopg2
+
 from config import DB_CONFIG
 
 
@@ -29,7 +30,8 @@ class Database:
         """Создание таблиц в базе данных"""
         try:
             # Таблица компаний
-            self.cursor.execute("""
+            self.cursor.execute(
+                """
                                 CREATE TABLE IF NOT EXISTS companies
                                 (
                                     company_id
@@ -47,10 +49,12 @@ class Database:
                                     255
                                 )
                                     )
-                                """)
+                                """
+            )
 
             # Таблица вакансий
-            self.cursor.execute("""
+            self.cursor.execute(
+                """
                                 CREATE TABLE IF NOT EXISTS vacancies
                                 (
                                     vacancy_id
@@ -80,7 +84,8 @@ class Database:
                                 ) NOT NULL,
                                     published_date TIMESTAMP
                                     )
-                                """)
+                                """
+            )
 
             self.connection.commit()
             print("Таблицы успешно созданы")
@@ -93,7 +98,7 @@ class Database:
         try:
             self.cursor.execute(
                 "INSERT INTO companies (name, description, url) VALUES (%s, %s, %s) RETURNING company_id",
-                (name, description, url)
+                (name, description, url),
             )
             company_id = self.cursor.fetchone()[0]
             self.connection.commit()
@@ -102,14 +107,22 @@ class Database:
             print(f"Ошибка вставки компании {name}: {e}")
             return None
 
-    def insert_vacancy(self, company_id: int, title: str, salary_from: int,
-                       salary_to: int, currency: str, url: str, published_date: str):
+    def insert_vacancy(
+        self,
+        company_id: int,
+        title: str,
+        salary_from: int,
+        salary_to: int,
+        currency: str,
+        url: str,
+        published_date: str,
+    ):
         """Вставка вакансии в базу данных"""
         try:
             self.cursor.execute(
                 """INSERT INTO vacancies (company_id, title, salary_from, salary_to, currency, url, published_date)
                    VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-                (company_id, title, salary_from, salary_to, currency, url, published_date)
+                (company_id, title, salary_from, salary_to, currency, url, published_date),
             )
             self.connection.commit()
         except Exception as e:

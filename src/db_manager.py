@@ -1,6 +1,8 @@
-import psycopg2
-from config import DB_CONFIG
 from typing import List, Tuple
+
+import psycopg2
+
+from config import DB_CONFIG
 
 
 class DBManager:
@@ -88,5 +90,5 @@ class DBManager:
                 WHERE LOWER(v.title) LIKE LOWER(%s)
                 ORDER BY c.name, v.title \
                 """
-        self.cursor.execute(query, (f'%{keyword}%',))
+        self.cursor.execute(query, (f"%{keyword}%",))
         return self.cursor.fetchall()
